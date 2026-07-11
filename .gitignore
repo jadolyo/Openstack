@@ -1,0 +1,22 @@
+# Python virtual environment
+venv/
+
+# Secrets
+secrets/
+backups/passwords.yml.orig
+kolla/passwords.yml
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Ansible
+*.retry
+
+# Certificates
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
