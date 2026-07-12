@@ -15,20 +15,13 @@ kolla_external_vip_address: "192.168.100.110"
 network_interface: "ens3"
 neutron_external_interface: "ens8"
 
-
-# -----------------------------
-# Default Registery
-# -----------------------------
-#docker_registry: "docker.io"
-#docker_namespace: "kolla"
-
 # -----------------------------
 # CORE OPENSTACK SERVICES
 # -----------------------------
 enable_horizon: "yes"
 enable_skyline: "yes"
 
-enable_openvswitch: "no"
+#enable_openvswitch: "no" // Need to be removed if OVN enabled
 enable_ovn: "yes"
 neutron_plugin_agent: "ovn"
 
@@ -43,8 +36,13 @@ tenant_network_mtu: 1384
 # CINDER (LOCAL FIRST)
 # -----------------------------
 enable_cinder: "yes"
+cinder_backend_ceph: "yes"
+
 enable_cinder_backend_lvm: "no"
+
 enable_cinder_backup: "yes"
+
+enable_cinder_backup_driver: "ceph"
 
 # -----------------------------
 # CEIL / CEPH
@@ -106,9 +104,9 @@ magnum_key_manager: "barbican"
 # -----------------------------
 # MONITORING & LOGGING
 # -----------------------------
-enable_prometheus: "yes"
-enable_grafana: "yes"
-enable_fluentd: "yes"
+#enable_prometheus: "yes"
+#enable_grafana: "yes"
+#enable_fluentd: "yes"
 
 # -----------------------------
 # TELEMETRY
