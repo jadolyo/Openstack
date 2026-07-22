@@ -74,9 +74,13 @@ enable_valkey: "yes"
 #enable_designate: "yes"
 #designate_backend: "bind"
 
-# Object Storage service.
-#enable_swift: "yes"
-#swift_backend_ceph: "yes"
+# Object Storage service (SWIFT) usin Ceph RadosGW
+enable_ceph_rgw: true
+
+ceph_rgw_hosts:
+  - host: node2
+    ip: 192.168.100.91
+    port: 7480
 
 # -----------------------------
 # OCTAVIA
@@ -113,14 +117,14 @@ magnum_key_manager: "barbican"
 enable_prometheus: "yes"
 enable_grafana: "yes"
 
-opensearch_soft_retention_period_days: 7
-opensearch_hard_retention_period_days: 7
-
 # -----------------------------
 # LOGGING
 # -----------------------------
 enable_central_logging: "yes"
 enable_opensearch: "yes"
+
+opensearch_soft_retention_period_days: 7
+opensearch_hard_retention_period_days: 7
 
 # -----------------------------
 # TELEMETRY
