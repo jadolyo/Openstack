@@ -20,9 +20,6 @@ kolla_external_vip_address: "192.168.101.110"
 network_interface: "ens3"
 neutron_external_interface: "ens8"
 
-#docker_registry: "quay.io"
-#docker_namespace: "openstack.kolla"
-
 # -----------------------------
 # CORE OPENSTACK SERVICES
 # -----------------------------
@@ -74,11 +71,11 @@ barbican_crypto_plugin: "simple_crypto"
 enable_valkey: "yes"
 
 # DNS-as-a-Service component
-#enable_designate: "no"
+#enable_designate: "yes"
 #designate_backend: "bind"
 
 # Object Storage service.
-#enable_swift: "no"
+#enable_swift: "yes"
 #swift_backend_ceph: "yes"
 
 # -----------------------------
@@ -92,7 +89,7 @@ octavia_auto_configure: "yes"
 octavia_provider_drivers: "amphora:Amphora driver,ovn:OVN provider driver"
 
 octavia_provider_agents: "ovn"
-#octavia_provider_driver_default: "ovn"
+octavia_default_provider_driver: "ovn"
 
 # -----------------------------
 # Fixing Octavia if OVS "tenant"
@@ -111,25 +108,31 @@ enable_cluster_user_trust: "yes"
 magnum_key_manager: "barbican"
 
 # -----------------------------
-# MONITORING & LOGGING
+# MONITORING
 # -----------------------------
-#enable_prometheus: "no"
-#enable_grafana: "no"
-#enable_fluentd: "no"
+enable_prometheus: "yes"
+enable_grafana: "yes"
+
+opensearch_soft_retention_period_days: 7
+opensearch_hard_retention_period_days: 7
+
+# -----------------------------
+# LOGGING
+# -----------------------------
+enable_central_logging: "yes"
+enable_opensearch: "yes"
 
 # -----------------------------
 # TELEMETRY
 # -----------------------------
-#enable_ceilometer: "no"
-#enable_gnocchi: "no"
-#enable_aodh: "no"
+# Note: We need to enable gnocchi first then ceilometer and aodh, order does matter
+enable_gnocchi: "yes"
+enable_ceilometer: "yes"
+enable_aodh: "yes"
+gnocchi_backend_storage: "ceph"
+ceph_gnocchi_user: "gnocchi"
 
 # -----------------------------
-#  Disable Zun intergration
-# -----------------------------
-#zun_configure_for_cinder_ceph: false
-
-# -----------------------------
-# LOGGING
+# DEBUG
 # -----------------------------
 openstack_logging_debug: "False"
